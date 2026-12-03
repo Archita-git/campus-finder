@@ -70,7 +70,7 @@ const Navbar = () => {
       
       {/* Logo */}
       <div className="nav-logo">
-        <img src={logo} alt="logo" height="70px" />
+        <img src={logo} alt="logo" />
         <p>
           CAMPUS <span>FINDER</span>
         </p>

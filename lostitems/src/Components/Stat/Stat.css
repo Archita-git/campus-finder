@@ -33,6 +33,11 @@
   box-shadow: 0 2px 8px rgba(139, 94, 60, 0.15);
 }
 
+.imgdiv img {
+  height: 60px;
+  object-fit: contain;
+}
+
 .box1:hover, .box2:hover, .box3:hover {
   border: 1px solid #8b5e3c;
   transform: scale(1.1);

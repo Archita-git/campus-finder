@@ -58,23 +58,38 @@ const Category = () => {
             initial="hidden"
             animate="show"
           >
-            {itemcon.map((cat, id) => (
-              <motion.div
-                className="category-box"
-                key={cat.category}
-                variants={boxVariants}
-                custom={id} // ✅ allows each box to know its index
-              >
-                <img src={cat.items[0]?.image || "/default.jpg"} alt={cat.category} className="category-img" />
-                <h2>{cat.category}</h2>
-                <button
-                  className="view-btn"
-                  onClick={() => setSelected(cat.category)}
+            {itemcon.map((cat, id) => {
+              const catKey = cat.category.toLowerCase().replace(/[^a-z0-9]/g, '');
+              return (
+                <motion.div
+                  className={`category-box category-box-${catKey}`}
+                  key={cat.category}
+                  variants={boxVariants}
+                  custom={id} // ✅ allows each box to know its index
                 >
-                  View
-                </button>
-              </motion.div>
-            ))}
+                  <div
+                    className={`category-img-wrapper category-img-${catKey}`}
+                    onClick={() => setSelected(cat.category)}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`View ${cat.category} category`}
+                  >
+                    <img
+                      src={cat.items[0]?.image || "/default.jpg"}
+                      alt={cat.category}
+                      className="category-img"
+                    />
+                  </div>
+                  <h2>{cat.category}</h2>
+                  <button
+                    className="view-btn"
+                    onClick={() => setSelected(cat.category)}
+                  >
+                    View
+                  </button>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </>
       ) : (

@@ -23,26 +23,229 @@
   border-radius: 18px;
   box-shadow: 0 4px 12px rgba(93, 64, 55, 0.2);
   padding: 20px;
-  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  width:250px;
-  height:350px;
-  overflow: hidden;
+  width: 250px;
+  height: 350px;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  transition: box-shadow 0.3s ease;
 }
 
-.category-box:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 16px rgba(93, 64, 55, 0.3);
+/* Card stays stationary; elevation z-index brings popping image above neighbor cards */
+.category-box:hover,
+.category-box:focus-within {
+  transform: none;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(93, 64, 55, 0.25);
 }
 
-.category-img {
+.category-box h2 {
+  position: relative;
+  z-index: 5;
+  margin: 10px 0 0 0;
+  color: #5d4037;
+  font-size: 22px;
+}
+
+/* Category Image Container (Interactive 3D Pop-Out Stage) */
+.category-img-wrapper {
   width: 100%;
   height: 180px;
-  border-radius: 12px;
+  position: relative;
+  perspective: 1000px;
+  overflow: visible;
+  z-index: 10;
+  cursor: pointer;
+  outline: none;
+  border-radius: 14px;
+}
+
+/* The actual item image that physically lifts and emerges from the card */
+.category-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
   object-fit: cover;
+  position: relative;
+  z-index: 10;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 4px 10px rgba(93, 64, 55, 0.18);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+  will-change: transform, box-shadow;
+}
+
+/* ==============================================================
+   GENUINELY DISTINCT 3D POP-OUT ANIMATIONS PER CATEGORY
+   ============================================================== */
+
+/* 1. LAPTOP:
+   - Lift the image straight upwards by -42px, emerging far out of the card.
+   - 3D tilt: top tilts back, bottom tilts forward.
+   - Deep floating shadow directly below. */
+.category-box-laptop:hover .category-img,
+.category-box-laptops:hover .category-img,
+.category-box:hover .category-img-laptop .category-img,
+.category-box:hover .category-img-laptops .category-img,
+.category-img-laptop:hover .category-img,
+.category-img-laptops:hover .category-img,
+.category-box-laptop:focus-within .category-img,
+.category-box-laptops:focus-within .category-img,
+.category-img-laptop:focus .category-img,
+.category-img-laptops:focus .category-img {
+  transform: perspective(900px) translateY(-42px) rotateX(14deg) rotateY(-4deg) scale(1.08) !important;
+  box-shadow: 0 36px 45px -10px rgba(50, 25, 10, 0.55), 0 16px 22px -6px rgba(50, 25, 10, 0.35) !important;
+  filter: drop-shadow(0 14px 16px rgba(45, 20, 10, 0.35)) !important;
+}
+
+/* 2. PHONE:
+   - Apply a subtle 3D rotation (Y-axis turntable / card flip tilt).
+   - Make the image float forward towards the viewer with almost NO vertical lift (-4px).
+   - Cast directional shadow to the left/bottom. */
+.category-box-phone:hover .category-img,
+.category-box-phones:hover .category-img,
+.category-box:hover .category-img-phone .category-img,
+.category-box:hover .category-img-phones .category-img,
+.category-img-phone:hover .category-img,
+.category-img-phones:hover .category-img,
+.category-box-phone:focus-within .category-img,
+.category-box-phones:focus-within .category-img,
+.category-img-phone:focus .category-img,
+.category-img-phones:focus .category-img {
+  transform: perspective(700px) rotateY(-24deg) rotateX(4deg) scale(1.18) translateX(10px) translateY(-4px) !important;
+  box-shadow: -22px 22px 36px -6px rgba(50, 25, 10, 0.5), -10px 10px 16px -4px rgba(50, 25, 10, 0.3) !important;
+  filter: drop-shadow(-10px 12px 14px rgba(45, 20, 10, 0.3)) !important;
+}
+
+/* 3. WALLET:
+   - Slide the image diagonally upwards and to the left (-18px X, -38px Y).
+   - Add a sharp diagonal tilt (-12deg).
+   - Cast shadow down-right like a card sliding out. */
+.category-box-wallet:hover .category-img,
+.category-box-wallets:hover .category-img,
+.category-box-bag:hover .category-img,
+.category-box-bags:hover .category-img,
+.category-box:hover .category-img-wallet .category-img,
+.category-box:hover .category-img-wallets .category-img,
+.category-box:hover .category-img-bag .category-img,
+.category-box:hover .category-img-bags .category-img,
+.category-img-wallet:hover .category-img,
+.category-img-wallets:hover .category-img,
+.category-img-bag:hover .category-img,
+.category-img-bags:hover .category-img,
+.category-box-wallet:focus-within .category-img,
+.category-box-wallets:focus-within .category-img,
+.category-img-wallet:focus .category-img,
+.category-img-wallets:focus .category-img {
+  transform: perspective(850px) translateY(-38px) translateX(-18px) rotate(-12deg) rotateX(10deg) scale(1.1) !important;
+  box-shadow: 20px 34px 42px -8px rgba(50, 25, 10, 0.5), 10px 14px 18px -4px rgba(50, 25, 10, 0.3) !important;
+  filter: drop-shadow(10px 14px 16px rgba(45, 20, 10, 0.32)) !important;
+}
+
+/* 4. WATCH:
+   - Gentle rotational animation around its centre (spinning watch face).
+   - Zero upward lift; pure dial rotation and scale forward.
+   - Radial circular floating shadow. */
+.category-box-watch:hover .category-img,
+.category-box-watches:hover .category-img,
+.category-box:hover .category-img-watch .category-img,
+.category-box:hover .category-img-watches .category-img,
+.category-img-watch:hover .category-img,
+.category-img-watches:hover .category-img,
+.category-box-watch:focus-within .category-img,
+.category-box-watches:focus-within .category-img,
+.category-img-watch:focus .category-img,
+.category-img-watches:focus .category-img {
+  transform-origin: center center !important;
+  transform: perspective(800px) rotate(24deg) scale(1.16) !important;
+  box-shadow: 0 18px 36px rgba(50, 25, 10, 0.48), 0 8px 16px rgba(50, 25, 10, 0.3) !important;
+  filter: drop-shadow(0 10px 14px rgba(45, 20, 10, 0.28)) !important;
+}
+
+/* 5. BOOKS:
+   - Upward floating levitation (-36px).
+   - Subtle open-perspective forward tilt (rotateX(20deg)).
+   - Wide floating levitation shadow spread underneath. */
+.category-box-books:hover .category-img,
+.category-box-book:hover .category-img,
+.category-box-stationery:hover .category-img,
+.category-box:hover .category-img-books .category-img,
+.category-box:hover .category-img-book .category-img,
+.category-box:hover .category-img-stationery .category-img,
+.category-img-books:hover .category-img,
+.category-img-book:hover .category-img,
+.category-img-stationery:hover .category-img,
+.category-box-books:focus-within .category-img,
+.category-box-book:focus-within .category-img,
+.category-img-books:focus .category-img,
+.category-img-book:focus .category-img {
+  transform: perspective(900px) translateY(-36px) rotateX(20deg) scale(1.08) !important;
+  box-shadow: 0 40px 48px -12px rgba(50, 25, 10, 0.52), 0 16px 22px -6px rgba(50, 25, 10, 0.32) !important;
+  filter: drop-shadow(0 14px 18px rgba(45, 20, 10, 0.3)) !important;
+}
+
+/* 6. ELECTRONICS:
+   - Dynamic forward-right angled projection (+20px X, -14px Y, rotateY(18deg)).
+   - High-tech dynamic lighting and sharp directional shadow. */
+.category-box-electronics:hover .category-img,
+.category-box-electronic:hover .category-img,
+.category-box:hover .category-img-electronics .category-img,
+.category-box:hover .category-img-electronic .category-img,
+.category-img-electronics:hover .category-img,
+.category-img-electronic:hover .category-img,
+.category-box-electronics:focus-within .category-img,
+.category-box-electronic:focus-within .category-img,
+.category-img-electronics:focus .category-img,
+.category-img-electronic:focus .category-img {
+  transform: perspective(700px) translateY(-14px) translateX(20px) rotateY(18deg) rotateX(-8deg) scale(1.14) !important;
+  box-shadow: -24px 26px 38px -6px rgba(50, 25, 10, 0.52), -10px 12px 18px -4px rgba(50, 25, 10, 0.3) !important;
+  filter: brightness(1.06) contrast(1.05) drop-shadow(-10px 12px 14px rgba(45, 20, 10, 0.3)) !important;
+}
+
+/* 7. VALUABLES:
+   - Precious gem floating levitation with a graceful clockwise tilt (+8deg).
+   - Rich golden-amber floating glow shadow. */
+.category-box-valuables:hover .category-img,
+.category-box-valuable:hover .category-img,
+.category-box-accessories:hover .category-img,
+.category-box:hover .category-img-valuables .category-img,
+.category-box:hover .category-img-valuable .category-img,
+.category-box:hover .category-img-accessories .category-img,
+.category-img-valuables:hover .category-img,
+.category-img-valuable:hover .category-img,
+.category-img-accessories:hover .category-img,
+.category-box-valuables:focus-within .category-img,
+.category-box-valuable:focus-within .category-img,
+.category-img-valuables:focus .category-img,
+.category-img-valuable:focus .category-img {
+  transform: perspective(850px) translateY(-26px) rotate(8deg) rotateY(-10deg) scale(1.14) !important;
+  box-shadow: 0 28px 44px -6px rgba(184, 115, 51, 0.65), 0 12px 20px -4px rgba(93, 64, 55, 0.4) !important;
+  filter: brightness(1.12) saturate(1.15) drop-shadow(0 14px 18px rgba(184, 115, 51, 0.4)) !important;
+}
+
+/* 8. OTHERS:
+   - Forward pop-out arch with pure front-perspective push. */
+.category-box-others:hover .category-img,
+.category-box-other:hover .category-img,
+.category-box:hover .category-img-others .category-img,
+.category-box:hover .category-img-other .category-img,
+.category-img-others:hover .category-img,
+.category-img-other:hover .category-img,
+.category-box-others:focus-within .category-img,
+.category-box-other:focus-within .category-img,
+.category-img-others:focus .category-img,
+.category-img-other:focus .category-img {
+  transform: perspective(800px) translateY(-18px) rotateX(12deg) scale(1.12) !important;
+  box-shadow: 0 28px 38px -8px rgba(50, 25, 10, 0.48), 0 12px 18px -4px rgba(50, 25, 10, 0.3) !important;
+  filter: drop-shadow(0 12px 16px rgba(45, 20, 10, 0.3)) !important;
 }
 
 .view-btn {
@@ -102,20 +305,31 @@
 }
 @media (max-width: 768px) {
   .category-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  justify-content: center;
-  margin: auto;
-  
-}
-.category-box{
-   height:240px;
-  width:130px;
-  margin-left: 0px;
-}
-.category-img {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    justify-content: center;
+    margin: auto;
+  }
+
+  .category-box {
+    height: 240px;
+    width: 130px;
+    margin-left: 0px;
+    padding: 12px;
+  }
+
+  .category-box h2 {
+    font-size: 16px;
+    margin: 6px 0 0 0;
+  }
+
+  .category-img-wrapper {
     height: 120px;
+  }
+
+  .category-img {
+    height: 100%;
     max-height: 120px;
     object-fit: cover;
     border-radius: 10px;
@@ -123,8 +337,94 @@
 
   .view-btn {
     padding: 6px 14px;
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: 13px;
+  }
+
+  /* Scaled pop-out transforms for small phone screens */
+  .category-box-laptop:hover .category-img,
+  .category-box-laptops:hover .category-img,
+  .category-box:hover .category-img-laptop .category-img,
+  .category-box:hover .category-img-laptops .category-img,
+  .category-img-laptop:hover .category-img {
+    transform: perspective(800px) translateY(-18px) rotateX(10deg) scale(1.06) !important;
+  }
+
+  .category-box-phone:hover .category-img,
+  .category-box-phones:hover .category-img,
+  .category-box:hover .category-img-phone .category-img,
+  .category-box:hover .category-img-phones .category-img,
+  .category-img-phone:hover .category-img {
+    transform: perspective(800px) rotateY(-18deg) rotateX(4deg) scale(1.1) translateX(6px) translateY(-3px) !important;
+  }
+
+  .category-box-wallet:hover .category-img,
+  .category-box-wallets:hover .category-img,
+  .category-box-bag:hover .category-img,
+  .category-box-bags:hover .category-img,
+  .category-box:hover .category-img-wallet .category-img,
+  .category-box:hover .category-img-wallets .category-img,
+  .category-img-wallet:hover .category-img {
+    transform: perspective(800px) translateY(-16px) translateX(-8px) rotate(-8deg) scale(1.06) !important;
+  }
+
+  .category-box-watch:hover .category-img,
+  .category-box-watches:hover .category-img,
+  .category-box:hover .category-img-watch .category-img,
+  .category-box:hover .category-img-watches .category-img,
+  .category-img-watch:hover .category-img {
+    transform-origin: center center !important;
+    transform: perspective(800px) rotate(18deg) scale(1.1) !important;
+  }
+
+  .category-box-books:hover .category-img,
+  .category-box-book:hover .category-img,
+  .category-box-stationery:hover .category-img,
+  .category-box:hover .category-img-books .category-img,
+  .category-box:hover .category-img-book .category-img,
+  .category-img-books:hover .category-img {
+    transform: perspective(800px) translateY(-18px) rotateX(14deg) scale(1.06) !important;
+  }
+
+  .category-box-electronics:hover .category-img,
+  .category-box-electronic:hover .category-img,
+  .category-box:hover .category-img-electronics .category-img,
+  .category-box:hover .category-img-electronic .category-img,
+  .category-img-electronics:hover .category-img {
+    transform: perspective(800px) translateY(-10px) translateX(10px) rotateY(12deg) scale(1.08) !important;
+  }
+
+  .category-box-valuables:hover .category-img,
+  .category-box-valuable:hover .category-img,
+  .category-box-accessories:hover .category-img,
+  .category-box:hover .category-img-valuables .category-img,
+  .category-box:hover .category-img-valuable .category-img,
+  .category-img-valuables:hover .category-img {
+    transform: perspective(800px) translateY(-15px) rotate(6deg) scale(1.08) !important;
+  }
+
+  .category-box-others:hover .category-img,
+  .category-box-other:hover .category-img,
+  .category-box:hover .category-img-others .category-img,
+  .category-box:hover .category-img-other .category-img,
+  .category-img-others:hover .category-img {
+    transform: perspective(800px) translateY(-12px) rotateX(8deg) scale(1.06) !important;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .category-img {
+    transition: none !important;
+  }
+
+  .category-box:hover .category-img,
+  .category-box:focus-within .category-img,
+  .category-img-wrapper:hover .category-img,
+  .category-img-wrapper:focus .category-img {
+    transform: none !important;
+    filter: none !important;
+    box-shadow: 0 4px 10px rgba(93, 64, 55, 0.18) !important;
   }
 }
 

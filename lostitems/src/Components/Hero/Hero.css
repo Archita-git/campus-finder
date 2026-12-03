@@ -20,6 +20,22 @@
   max-width: 800px;
 }
 
+/* Welcome message pill */
+.hero-welcome {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7a4f3d; /* Mocha brown */
+  background: #f3e9dd; /* Soft latte cream */
+  padding: 6px 18px;
+  border-radius: 20px;
+  border: 1px solid #c89f7a; /* Caramel accent */
+  margin-bottom: 0.3rem;
+  box-shadow: 0 2px 8px rgba(122, 79, 61, 0.12);
+}
+
 .title-row {
   display: flex;
   gap: 0.8rem;
@@ -116,6 +132,13 @@
 
 /* Responsive */
 @media (max-width: 769px) {
+  .hero-welcome {
+    font-size: 0.82rem;
+    padding: 5px 14px;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+  }
+
   .title-row {
     
     gap: 1.2rem;

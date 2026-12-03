@@ -39,7 +39,7 @@ const Hero2 = () => {
         <div className="divforbottom">
             <div className="divbottom1">
                 <div className="divforimg">
-                <img src={logocrowd} alt="" height="70px"/></div>
+                <img src={logocrowd} alt=""/></div>
                 <h2>COMMUNITY DRIVEN</h2>
                 <p>Built by students, for students. Our
                  platform connects the campus community 
@@ -47,14 +47,14 @@ const Hero2 = () => {
             </div>
             <div className="divbottom1">
                 <div className="divforimg">
-                <img src={fast} alt="" height="70px"/></div>
+                <img src={fast} alt=""/></div>
                 <h2>SAFE AND SECURE</h2>
                 <p>Your privacy and safety are our top priorities
                     . All interactions are monitored and secure.</p>
             </div>
             <div className="divbottom1">
                 <div className="divforimg">
-                <img src={safe} alt="" height="70px"/></div>
+                <img src={safe} alt=""/></div>
                 <h2>FAST AND EASY</h2>
                 <p>Post lost or found items in seconds. Our intuitive interface makes recovery simple.</p>
             </div>

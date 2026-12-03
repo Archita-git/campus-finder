@@ -8,6 +8,16 @@ const Hero = () => {
     <section className="hero">
       <div className="hero-content">
 
+        {/* Welcome message */}
+        <motion.p
+          className="hero-welcome"
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          Welcome to Campus Finder!
+        </motion.p>
+
         {/* FIND YOUR LOST ITEMS — side by side animation */}
         <div className="title-row">
 

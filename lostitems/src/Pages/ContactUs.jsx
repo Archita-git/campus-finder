@@ -79,7 +79,7 @@ const ContactUs = () => {
                   <p>Multiple ways to reach out support team</p>
                   <div className="c1">
                     <div className="cimg1">
-                      <img src={email} height="40px"/></div>
+                      <img src={email} alt="email"/></div>
                       <div className="t1">
                       <p><b>Email Support</b></p>
                       <p>itemslost44@gmail.com</p>
@@ -88,7 +88,7 @@ const ContactUs = () => {
                   </div>
                   <div className="c2">
                     <div className="cimg2">
-                      <img src={call} height="40px"/>
+                      <img src={call} alt="phone"/>
                     </div>
                     <div className="t2">
                     <p><b>Phone support</b></p>
@@ -97,7 +97,7 @@ const ContactUs = () => {
                   </div>
                   <div className="c3">
                     <div className="cimg3">
-                      <img src={location} height="40px"/>
+                      <img src={location} alt="location"/>
                     </div>
                     <div className="t3">
                     <p><b>college campus</b></p>
@@ -106,7 +106,7 @@ const ContactUs = () => {
                   </div>
                   <div className="c4">
                     <div className="cimg4">
-                      <img src={time} height="40px"/>
+                      <img src={time} alt="hours"/>
                     </div>
                     <div className="t4">
                     <p><b>Query hours</b></p>

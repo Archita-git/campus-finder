@@ -116,6 +116,11 @@ p{
     border-radius: 20px;
 }
 
+.cimg1 img, .cimg2 img, .cimg3 img, .cimg4 img {
+    height: 40px;
+    object-fit: contain;
+}
+
 .cboxright{
    display: flex;
    flex-direction: column;

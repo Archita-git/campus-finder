@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom"; // ADD THIS
 import "./LoginSignup.css";
 import { AuthContext } from "../Context/AuthContext"; // ADD THIS
 
-const API_BASE = `${import.meta.env.VITE_BACKEND_URL}/api/auth`;
-
+const API_BASE = "http://localhost:5000/api/auth";
+console.log(import.meta.env.VITE_BACKEND_URL);
 
 const LoginSignup = () => {
   const [mode, setMode] = useState("signup");
@@ -138,14 +138,14 @@ const LoginSignup = () => {
         {mode === "signup" ? (
           <p className="abc">
             Already have an account?{" "}
-            <span onClick={switchToLogin} style={{ cursor: "pointer" }}>
+            <span onClick={switchToLogin}>
               Login here
             </span>
           </p>
         ) : (
           <p className="abc">
             New here?{" "}
-            <span onClick={switchToSignup} style={{ cursor: "pointer" }}>
+            <span onClick={switchToSignup}>
               Create an account
             </span>
           </p>

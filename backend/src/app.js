@@ -1,6 +1,7 @@
 
-
 require('dotenv').config();
+console.log(process.env.EMAIL_USER);
+
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
@@ -53,6 +54,7 @@ const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
+    console.log("MONGO_URI =", process.env.MONGO_URI);
     await connectDB(process.env.MONGO_URI);
 
     console.log("🗄️ Database connected successfully!");

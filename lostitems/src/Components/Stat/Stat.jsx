@@ -54,20 +54,20 @@ const Stat = () => {
     <div className="statbox">
         <div className="box1">
             <div className="imgdiv">
-            <img src={crowd} height="60px" alt=""/>
+            <img src={crowd} alt=""/>
             </div>
             <p>{displayUser}</p><p>ACTIVE STUDENTS</p>
         </div>
         <div className="box2">
             <div className="imgdiv">
-            <img src={tick} height="60px" alt=""/>
+            <img src={tick} alt=""/>
             </div>
             <p>{displayResolved}</p><p>ITEMS RETURNED</p>
         
         </div>
         <div className="box3">
             <div className="imgdiv">
-            <img src={location} height="60px" alt=""/>
+            <img src={location} alt=""/>
             </div>
             <p>10</p><p>CAMPUS LOCATION</p>
         </div>

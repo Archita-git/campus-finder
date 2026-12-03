@@ -167,7 +167,7 @@ const Add = () => {
             type="file"
             accept="image/*"
             ref={fileInputRef}
-            style={{ display: "none" }}
+            className="hidden-file-input"
             onChange={handleImageChange}
           />
 

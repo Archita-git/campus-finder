@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import viteLogo from '/vite.svg'
 import Navbar from './Components/Navbar/Navbar'
 import {BrowserRouter,Routes,Route} from "react-router-dom";
 import { ItemContextProvider } from "./Context/ItemContext";

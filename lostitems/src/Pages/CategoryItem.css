@@ -31,7 +31,6 @@
 }
 
 .filters {
-  margin-bottom: 25px;
   display: flex;
   justify-content: center;
 }
@@ -44,6 +43,166 @@
   font-size: 15px;
   color: brown;
   cursor: pointer;
+}
+
+/* Toolbar with Filter & View Mode Toggle */
+.category-items-toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.view-mode-toggle {
+  display: flex;
+  background: #f3e9dd;
+  border-radius: 20px;
+  padding: 4px;
+  border: 1px solid #c89f7a;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7a4f3d;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mode-btn:hover {
+  color: #5a3825;
+}
+
+.mode-btn.active {
+  background: #7a4f3d;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(122, 79, 61, 0.25);
+}
+
+/* Swipe Browsing Section */
+.swipe-browsing-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.swipe-counter-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.item-counter-badge {
+  background: #f3e9dd;
+  color: #5a3825;
+  border: 1px solid #c89f7a;
+  padding: 5px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(90, 56, 37, 0.08);
+}
+
+.swipe-hint {
+  font-size: 12px;
+  color: #8b5e3c;
+  margin: 0;
+  font-style: italic;
+}
+
+.swipe-card-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  min-height: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 5px 10px;
+  box-sizing: border-box;
+}
+
+.swipe-card-wrapper {
+  width: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.swipe-card-wrapper:active {
+  cursor: grabbing;
+}
+
+.swipe-card-inner {
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(90, 56, 37, 0.15);
+  border: 1px solid #e8ded4;
+}
+
+.swipe-card-inner .item-body img {
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+/* Swipe Navigation Controls */
+.swipe-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.swipe-nav-btn {
+  background: linear-gradient(180deg, #7a4f3d, #5a3825);
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(90, 56, 37, 0.2);
+}
+
+.swipe-nav-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #8b5e3c, #6d442a);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(90, 56, 37, 0.3);
+}
+
+.swipe-nav-btn:disabled {
+  background: #d8cec4;
+  color: #8c8278;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.swipe-control-counter {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a3825;
+}
+
+.no-items-message {
+  font-size: 16px;
+  color: #777;
+  margin-top: 40px;
 }
 
 /* ---------- RESPONSIVE GRID - FIXED ---------- */
@@ -221,6 +380,30 @@
 
 /* Mobile adjustments */
 @media (max-width: 600px) {
+  .category-items-toolbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .swipe-card-viewport {
+    max-width: 100%;
+    min-height: 440px;
+    padding: 0;
+  }
+
+  .swipe-card-inner .item-body img {
+    height: 190px;
+  }
+
+  .swipe-controls {
+    gap: 12px;
+  }
+
+  .swipe-nav-btn {
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+
   .cat-items-title {
     font-size: 20px;
   }

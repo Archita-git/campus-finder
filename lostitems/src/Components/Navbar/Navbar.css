@@ -18,7 +18,11 @@
   align-items: center;
   gap: 10px;
   margin-left: 30px;
-  
+}
+
+.nav-logo img {
+  height: 70px;
+  object-fit: contain;
 }
 
 .nav-logo p {
